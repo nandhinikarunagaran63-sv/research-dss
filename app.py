@@ -88,7 +88,7 @@ def build_dynamic_topic_database():
         
     return df, dynamic_topics
 
-st.title("🎓 Dynamic Multi-Criteria Research Decision Support System")
+st.title("Research Topic Recommendation DSS Using AHP and Topic Modeling")
 st.markdown("---")
 
 with st.spinner("Analyzing live arXiv papers and extracting semantic topic clusters..."):
@@ -98,17 +98,17 @@ with st.spinner("Analyzing live arXiv papers and extracting semantic topic clust
 # STEP 2 & 3: FORM SETUP WITHIN SIDEBAR
 # =========================================================================
 with st.sidebar.form(key="student_profile_form"):
-    st.header("👤 Step 2: Student Profile")
+    st.header("👤Student Profile")
     interests = st.multiselect("Research Interests (Matches Keywords)", ["Learning", "Image", "Network", "Security", "Model", "Data"], default=["Model", "Learning"])
     preferred_difficulty = st.selectbox("Preferred Difficulty Match", ["Low", "Medium", "High"], index=1)
     need_dataset = st.radio("Need Easily Available Dataset?", ["Yes", "No"], index=0)
     want_publish = st.radio("Interested in Publishing?", ["Yes", "No"], index=0)
 
-    st.header("🎛️ Step 3: AHP Matrix Sliders")
+    st.header(" Step 3: AHP Matrix Sliders")
     rel_vs_diff = st.slider("Interest Fit vs Difficulty Importance", 1, 9, 5)
     data_vs_novelty = st.slider("Dataset Availability vs Publication Potential", 1, 9, 4)
     
-    submit_button = st.form_submit_button(label="🚀 Submit & Analyze")
+    submit_button = st.form_submit_button(label=" Submit & Analyze")
 
 # =========================================================================
 # STEP 4, 5, 6 & 7: EVALUATION & INTERACTIVE DISPLAY BLOCK
@@ -159,12 +159,12 @@ if submit_button:
     col_left, col_right = st.columns(2)
 
     with col_left:
-        st.header("🏆 Recommended Topics Extracted From Ingested Pool")
+        st.header(" Recommended Topics Extracted From Ingested Pool")
         st.dataframe(ranked_df[["topic", "score", "papers_count"]].rename(
             columns={"topic": "Generated Research Topic", "score": "AHP Score Matrix", "papers_count": "Papers in Cluster"}
         ), use_container_width=True)
         
-        st.header("💡 System Explanation Rationale")
+        st.header(" System Explanation Rationale")
         for idx, (_, row) in enumerate(ranked_df.iterrows(), 1):
             with st.expander(f"Rank {idx}: {row['topic']} (Score: {row['score']}/10)"):
                 st.markdown(f"**Why this dynamic topic was selected:**")
@@ -190,4 +190,4 @@ if submit_button:
 
 else:
     # Explicit message box layout displayed on clean browser refresh
-    st.info("👋 Welcome! Please configure your research preferences, academic track criteria, and AHP sliders inside the sidebar menu, then click the 'Submit & Analyze' button below them to generate your customized decision support dashboard.")
+    st.info(" Welcome! Please configure your research preferences, academic track criteria, and AHP sliders inside the sidebar menu, then click the 'Submit & Analyze' button below them to generate your customized decision support dashboard.")
